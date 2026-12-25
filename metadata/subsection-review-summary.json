@@ -1,0 +1,15 @@
+{
+  "reviewed": 206,
+  "merge": 11,
+  "keep_separate": 195,
+  "reason_counts": {
+    "separator_between_entries": 179,
+    "same_answer_leadin_numbered_list": 5,
+    "numbering_reset_without_continuity": 12,
+    "mixed_context_or_unproven": 4,
+    "same_answer_repeated_number": 5,
+    "same_answer_narrative_continuation": 1
+  },
+  "review_version": "v1.1-subsection-review-1",
+  "physical_markdown_changed": 0
+}

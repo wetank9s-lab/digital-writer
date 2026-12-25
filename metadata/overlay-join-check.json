@@ -1,0 +1,16 @@
+{
+  "overlay_count": 34534,
+  "manifest_count": 43707,
+  "id_match": 34534,
+  "path_match": 34534,
+  "fingerprint_match": 34534,
+  "source_span_match": 34534,
+  "type_match": 34534,
+  "work_match": 34534,
+  "flags_match": 34534,
+  "mismatch": [],
+  "duplicate_rows_linked": 9155,
+  "structural_rows": 18,
+  "representative_rows": 34534,
+  "PASS": true
+}

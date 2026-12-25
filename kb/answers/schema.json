@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Writer complete Zhihu answer record",
+  "description": "字段规范；本文件仅定义结构，不含任何回答数据。可见性未知的字段留空，不推断、不补造。",
+  "type": "object",
+  "required": ["id", "question", "answer_body", "source_url", "author_display_name", "published_date"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ZHA-[0-9]{8}-[0-9]{6}$"},
+    "question": {"type": "string", "minLength": 1},
+    "answer_body": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "minLength": 1},
+    "author_display_name": {"type": "string", "minLength": 1},
+    "published_date": {"type": "string", "description": "仅记录页面可见发表日期；不可见时为空字符串并置 date_visibility=not_visible"},
+    "date_visibility": {"type": "string", "enum": ["visible", "not_visible"]},
+    "question_context": {"type": "string"},
+    "collected_date": {"type": "string"},
+    "upvote_count": {"type": ["string", "integer", "null"]},
+    "author_url": {"type": "string"},
+    "source_status": {"type": "string", "enum": ["archived", "edited", "deleted", "unknown"]},
+    "desensitized": {"type": "boolean"},
+    "record_kind": {"const": "complete_zhihu_answer"},
+    "attribution_status": {"const": "unverified"}
+  }
+}

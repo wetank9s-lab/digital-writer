@@ -1,0 +1,14 @@
+{
+  "representatives": 34534,
+  "normalized_author_changed": 657,
+  "unknown": 30823,
+  "previous_conflict_groups": 723,
+  "previous_conflict_partial_attribution": 355,
+  "person_or_org_candidate": 3147,
+  "previous_conflict_multiple_work_candidates": 9,
+  "previous_conflict_multiple_author_candidates": 24,
+  "previous_conflict_raw_attribution_difference": 335,
+  "source_label": 525,
+  "ambiguous": 32,
+  "handle_candidate": 7
+}

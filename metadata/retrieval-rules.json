@@ -1,0 +1,42 @@
+{
+  "rule_version": "v1.1-retrieval-clean-1",
+  "input": "metadata/manifest.jsonl + metadata/attribution-overlay.jsonl + kb/articles/**/*.md + metadata/subsection-merges.jsonl",
+  "output": "metadata/retrieval-text.jsonl",
+  "fields": [
+    "id",
+    "text",
+    "kind",
+    "author_normalized",
+    "source_label",
+    "work",
+    "source_collection",
+    "source_start_line",
+    "source_end_line",
+    "body_sha256"
+  ],
+  "rules": [
+    "R1 剥离 YAML front matter（首个 --- 至第二个 ---）",
+    "R2 仅剥离与 manifest.original_number 完全一致的首行结构编号（solo 编号整行移除，inline 仅去编号前缀）",
+    "R3 仅剥离条目末尾与 author_claimed/work_claimed 严格相等的独立署名行；含评语或额外文字的署名行保留",
+    "R4 剥离合集分隔线 --- 及纯符号分隔线；折叠空行，保留真实正文与诗歌换行",
+    "R5 不删真实正文、诗歌换行或未明确的内文编号；正文相同署名不同不强选作者",
+    "R6 short_excerpt: 清洗后非空白字符 <=100；long_document: >100；merged_answer: 逻辑合并组（旧 ID 映射见 subsection-merges.jsonl）",
+    "R7 原始 Markdown、sources 与路径完全不变，body_sha256 保证可回溯原文"
+  ],
+  "difference_counts": {
+    "yaml_removed": 34534,
+    "body_lines_in": 203921,
+    "structural_number_prefixes_removed": 23864,
+    "body_lines_out": 108153,
+    "unchanged_after_cleaning": 1,
+    "short_excerpt": 30278,
+    "long_document": 4256,
+    "blank_lines_collapsed": 80170,
+    "separator_lines_removed": 2024,
+    "structural_number_lines_removed": 10660,
+    "attribution_lines_removed": 2914,
+    "merged_answer": 11
+  },
+  "total_rows": 34545,
+  "representative_rows": 34534
+}

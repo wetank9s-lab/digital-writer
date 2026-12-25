@@ -1,0 +1,12 @@
+{
+  "sample_seed": 20261225,
+  "short_excerpt_checked": 120,
+  "long_document_checked": 60,
+  "merged_answer_checked": 11,
+  "total_checked": 191,
+  "passed": 191,
+  "failed": 0,
+  "failed_ids": [],
+  "check_failure_counts": {},
+  "PASS": true
+}
