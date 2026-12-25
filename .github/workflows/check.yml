@@ -1,0 +1,28 @@
+name: Writer smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "dw.py"
+      - ".github/workflows/check.yml"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m py_compile dw.py
+      - run: python dw.py test
+      - run: python dw.py demo
