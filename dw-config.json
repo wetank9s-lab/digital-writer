@@ -1,0 +1,19 @@
+{
+  "mode": "BALANCED",
+  "embed_model": "BAAI/bge-small-zh-v1.5",
+  "rerank_model": "BAAI/bge-reranker-v2-m3",
+  "use_reranker": false,
+  "rerank_pool": 20,
+  "rerank_batch": 8,
+  "encode_batch": 16,
+  "cpu_threads": 0,
+  "rrf_k": 60,
+  "per_pool_lexical": 50,
+  "per_pool_semantic": 50,
+  "pool_quota": {"answer": 0.6, "essay": 0.1, "excerpt": 0.3},
+  "server": {"host": "127.0.0.1", "port": 8765},
+  "embed_provider": null,
+  "rerank_provider": null,
+  "embed_instruction": "",
+  "fp16": false
+}

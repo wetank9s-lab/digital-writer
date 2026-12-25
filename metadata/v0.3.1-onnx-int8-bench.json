@@ -1,0 +1,31 @@
+{
+ "tag": "int8",
+ "samples": 1000,
+ "load_s": 0.3,
+ "batches": {
+  "4": {
+   "encode_s": 36.52,
+   "chunks_per_min": 1643,
+   "single_query_ms_median": 6.8,
+   "rss_mb": 558
+  },
+  "8": {
+   "encode_s": 50.12,
+   "chunks_per_min": 1197,
+   "single_query_ms_median": 9.4,
+   "rss_mb": 794
+  },
+  "16": {
+   "encode_s": 67.42,
+   "chunks_per_min": 890,
+   "single_query_ms_median": 7.3,
+   "rss_mb": 1193
+  },
+  "32": {
+   "encode_s": 86.96,
+   "chunks_per_min": 690,
+   "single_query_ms_median": 4.0,
+   "rss_mb": 2019
+  }
+ }
+}

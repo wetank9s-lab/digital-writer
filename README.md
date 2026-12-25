@@ -47,3 +47,20 @@ py -3.12 tests/test_retrieval.py
 - 实机验收：`metadata/v03-integration-report.md`、`metadata/v03-query-benchmark.json`；关键词索引覆盖 35,533 文档 / 41,009 分块（1,000 条回答正文入库、980 条模板化摘要排除），20 选题与 MCP stdio 工具调用通过，V0.2 回归通过。
 - 可选向量与重排：在 `.venv` 安装 `requirements-v03.txt` 后运行 `dw_retrieval.py embed --batch 8` 与 `search --model --reranker`。BGE-M3 / Reranker 功能已实机跑通，但 CPU 全量向量索引仅完成 1,024/41,009 分块，状态 **HOLD**，不得宣称全量语义检索已验收。
 
+## V0.3.1 轻量化检索优化（性能与模型对比）
+
+```powershell
+.\.venv\Scripts\python.exe dw_retrieval.py status --model BAAI/bge-small-zh-v1.5
+.\.venv\Scripts\python.exe dw_retrieval.py embed --model BAAI/bge-small-zh-v1.5 --batch 16 --pool answer
+.\.venv\Scripts\python.exe dw_retrieval.py search "为什么越懂事的人越容易被忽略" --mode BALANCED --k 10
+.\.venv\Scripts\python.exe dw_retrieval.py search "..." --mode DEEP --reranker      # 可选重排（CPU 慢）
+.\.venv\Scripts\python.exe dw_retrieval.py config
+```
+
+- 三种检索模式：`FAST`（纯 FTS5 关键词，中位 ~50ms）/ `BALANCED`（FTS5 + 轻量中文 Embedding + 加权 RRF，中位 ~204ms）/ `DEEP`（混合 + 可选 CrossEncoder 重排，rerank 仅对全局 Top 10–20 候选，CPU 中位 ~17s）。配置见 `dw-config.json`；`DW_MODE` 等环境变量可覆盖。
+- 默认模型：`BAAI/bge-small-zh-v1.5`（512 维，**41,009/41,009 分块 100% 向量覆盖**）；`BAAI/bge-base-zh-v1.5` 与 `BAAI/bge-m3` 的对比数据见 `metadata/v0.3.1-model-comparison.md`。原有的 `BAAI/bge-m3` 模型与 1,024 条已生成向量保留未删除（BGE-M3 全量向量索引为 **HOLD**）。
+- 分路向量化：`embed --pool answer|essay|excerpt`（可重复）；`status`/`search` 回传各分路向量覆盖率 `vector_coverage`；某分路缺向量时该路自动退回关键词并标 `degraded=true` 与 `degraded_reason`。
+- 进程内模型复用（`dw_retrieval._CACHE`），MCP（`dw_mcp.py`）与本地 HTTP `serve`（默认仅 `127.0.0.1:8765`）不会每次重新加载模型；`serve` 未认证，不得暴露公网。
+- Provider 接口预留：`EmbeddingProvider` / `RerankerProvider`，`embed_provider`/`rerank_provider` 以 dotted-path 配置切换本地与云端；本轮未购买云服务、未调用付费 API、未部署公网服务。
+- 报告：`metadata/v0.3.1-performance-report.md`、`metadata/v0.3.1-model-comparison.md`。未通过/未完成的测试不标 PASS（BGE-M3 全量为 HOLD）。
+

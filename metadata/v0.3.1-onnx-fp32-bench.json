@@ -1,0 +1,31 @@
+{
+ "tag": "fp32",
+ "samples": 1000,
+ "load_s": 0.5,
+ "batches": {
+  "4": {
+   "encode_s": 52.67,
+   "chunks_per_min": 1139,
+   "single_query_ms_median": 21.0,
+   "rss_mb": 651
+  },
+  "8": {
+   "encode_s": 68.02,
+   "chunks_per_min": 882,
+   "single_query_ms_median": 14.2,
+   "rss_mb": 873
+  },
+  "16": {
+   "encode_s": 90.53,
+   "chunks_per_min": 663,
+   "single_query_ms_median": 19.4,
+   "rss_mb": 1347
+  },
+  "32": {
+   "encode_s": 119.35,
+   "chunks_per_min": 503,
+   "single_query_ms_median": 15.3,
+   "rss_mb": 2056
+  }
+ }
+}

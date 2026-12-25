@@ -48,3 +48,19 @@ py -3.12 -m venv .venv
 
 ## 5. 验证范围
 单元测试覆盖增量重建、删除、回滚、模板摘要排除、中文检索、YAML/编号剥离及分块覆盖。真实数据测试以用户已附旧资料 ZIP 和1000篇原始 answers.jsonl 重建测试用 records；不等于已对真实 GitHub cc87af16 的 records/派生文本/抽检关系执行验收。WorkBuddy 应在真实仓库运行 index/status/test 后检查文档数、结果来源、短句比例及候选重复，再运行20个现实选题。不要仅凭输出条数评价检索质量。
+
+## 6. V0.3.1 更新（三模式、分路嵌入、Provider 抽象）
+
+```powershell
+.\.venv\Scripts\python.exe dw_retrieval.py config                       # 打印生效配置（dw-config.json + 环境变量）
+.\.venv\Scripts\python.exe dw_retrieval.py embed --model BAAI/bge-small-zh-v1.5 --batch 16 --pool answer --pool essay
+.\.venv\Scripts\python.exe dw_retrieval.py search "选题" --mode FAST|BALANCED|DEEP --k 10
+.\.venv\Scripts\python.exe dw_retrieval.py search "选题" --mode DEEP --no-rerank
+.\.venv\Scripts\python.exe dw_retrieval.py serve --host 127.0.0.1 --port 8765   # 本地 HTTP；未认证，勿暴露公网
+```
+
+- 默认 `dw-config.json`：`mode=BALANCED`、`embed_model=BAAI/bge-small-zh-v1.5`、`use_reranker=false`、`rerank_pool=20`（强制夹取 10..20）、`pool_quota` answer 0.6 / essay 0.1 / excerpt 0.3；`rrf_lexical_weight=1.0`、`rrf_semantic_weight=2.0`。
+- 环境变量覆盖：`DW_MODE`、`DW_EMBED_MODEL`、`DW_RERANK_MODEL`、`DW_USE_RERANKER`、`DW_RERANK_POOL`、`DW_ENCODE_BATCH`、`DW_CPU_THREADS`；重排线程数用 `DW_RERANK_THREADS`（默认 8）。
+- 降级（不伪装混合检索）：`degraded` + `degraded_reason`、`retrieved_mode=lexical_fallback`、`semantic_pools` / `partial_pools` / `lexical_only_pools`、`vector_coverage`；`ranking_weights.collection_score=0.0`。
+- 切换向量模型：`idx.swap_embedding_model(new_model, provider, pools)` 只新增新模型标签的向量，不删除其它模型的向量；`embed` 可按模型与 chunk hash 增量续跑。
+- 测试：`python -m unittest tests.test_retrieval -v` → 4/4 OK（含重排方向回归断言）。
