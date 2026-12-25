@@ -1,0 +1,64 @@
+# Digital Writer 项目目录树（V0.3）
+总文件数（不含 .git/__pycache__）：36,593
+
+├── .github/  [1 files]
+│   └── workflows/  [1 files]
+│       └── check.yml  (606 B)
+├── docs/  [1 files]
+│   └── example-article.md  (263 B)
+├── kb/  [36551 files]
+│   ├── answers/  [2013 files]
+│   │   ├── v0.3/  [2010 files]
+│   │   ├── .gitkeep  (0 B)
+│   │   ├── README.md  (2,262 B)
+│   │   └── schema.json  (1,371 B)
+│   ├── articles/  [34535 files, 1305 author dirs]
+│   ├── counter/  [1 files]
+│   │   └── .gitkeep  (0 B)
+│   ├── style/  [1 files]
+│   │   └── .gitkeep  (0 B)
+│   └── views/  [1 files]
+│       └── .gitkeep  (0 B)
+├── metadata/  [28 files]
+│   ├── _v30_build_stats.json  (597 B)
+│   ├── _v30_final_check.json  (628 B)
+│   ├── _v30_qa_stats.json  (967 B)
+│   ├── attribution-overlay.jsonl  (23,161,805 B)
+│   ├── attribution-v1.1-README.md  (5,200 B)
+│   ├── author-map.tsv  (96,000 B)
+│   ├── duplicate_relations.jsonl  (188,988 B)
+│   ├── duplicates.jsonl  (6,606,969 B)
+│   ├── import-report.md  (4,887 B)
+│   ├── manifest-v1.1.jsonl  (33,891,540 B)
+│   ├── manifest.jsonl  (22,244,258 B)
+│   ├── needs-review.jsonl  (1,614,648 B)
+│   ├── normalization-summary.json  (432 B)
+│   ├── overlay-join-check.json  (370 B)
+│   ├── project-tree-v0.3.txt  (2,643 B)
+│   ├── qa-sample.jsonl  (145,305 B)
+│   ├── qa-summary.json  (258 B)
+│   ├── records.jsonl  (8,732,844 B)
+│   ├── retrieval-rules.json  (1,795 B)
+│   ├── retrieval-text.jsonl  (20,655,457 B)
+│   ├── retriever-version.json  (1,028 B)
+│   ├── sample_quality_review.jsonl  (148,545 B)
+│   ├── schema.json  (3,372 B)
+│   ├── subsection-merges.jsonl  (8,578 B)
+│   ├── subsection-review-summary.json  (429 B)
+│   ├── subsection-review.jsonl  (184,836 B)
+│   ├── v1.1-report.md  (9,521 B)
+│   └── validation_report.md  (5,803 B)
+├── sources/  [2 files]
+│   ├── 知乎-治愈文-回答合集.txt  (6,334,806 B)
+│   └── 知乎-醍醐灌顶文案-回答合集.txt  (4,489,986 B)
+├── tools/  [1 files]
+│   └── normalize_authors.py  (7,081 B)
+├── .gitignore  (110 B)
+├── QUICKSTART.md  (8,091 B)
+├── README.md  (2,514 B)
+├── dw.py  (21,075 B)
+├── mcp.example.json  (202 B)
+├── persona.md  (327 B)
+├── requirements-mcp.txt  (13 B)
+├── requirements-semantic.txt  (43 B)
+└── start.cmd  (250 B)

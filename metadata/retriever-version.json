@@ -1,0 +1,35 @@
+{
+  "program": "dw.py",
+  "version": "Digital Writer 0.2",
+  "source_line": "\"\"\"Digital Writer 0.2 | Python 3.11+ | SQLite FTS5 | UTF-8\"\"\"",
+  "python": "3.11+",
+  "index": "SQLite FTS5 (local cache; not committed)",
+  "scan_dirs": [
+    "kb/articles",
+    "kb/views",
+    "kb/counter",
+    "kb/style"
+  ],
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "reranker_model": "BAAI/bge-reranker-base",
+  "commands": [
+    "test",
+    "demo",
+    "init",
+    "gui",
+    "brief",
+    "write",
+    "mcp"
+  ],
+  "v03_integration_status": "not_yet_indexed_by_v02",
+  "v03_entry_points": [
+    "metadata/records.jsonl",
+    "metadata/schema.json",
+    "metadata/duplicate_relations.jsonl",
+    "kb/answers/v0.3/abstracts/"
+  ],
+  "notes": [
+    "V0.2 依据目录决定作者并把 YAML 与正文一起索引，不认识 V1.1 覆盖层与 V0.3 records.jsonl",
+    "V0.3 派生检索数据已就绪，供下一版混合检索与向量化接入；模板化摘要不作为主要向量文本"
+  ]
+}

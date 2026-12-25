@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Writer V0.3 unified retrieval record",
+  "version": "0.3.0",
+  "type": "object",
+  "required": [
+    "record_id",
+    "source_id",
+    "parent_id",
+    "source_type",
+    "content_type",
+    "source_url",
+    "question_title",
+    "author_raw",
+    "author_normalized",
+    "text",
+    "topic",
+    "tags",
+    "source_hash",
+    "scoring_method",
+    "collection_score",
+    "semantic_quality_score",
+    "insight_method",
+    "verification_status",
+    "duplicate_group",
+    "schema_version"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string",
+      "description": "稳定回答 ID：ZHA-<answer_id>"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "问题 ID（Q-<question_id>）或所属主记录 ID"
+    },
+    "source_type": {
+      "const": "zhihu_answer"
+    },
+    "content_type": {
+      "enum": [
+        "original_answer_body",
+        "extractive_template_summary",
+        "model_analysis_summary",
+        "model_analysis"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "question_title": {
+      "type": "string"
+    },
+    "author_raw": {
+      "type": "string",
+      "description": "回答者展示名称"
+    },
+    "author_normalized": {
+      "type": "string",
+      "description": "未核实候选名，与展示名同值不代表已核实"
+    },
+    "text": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of UTF-8 text after removing ALL whitespace characters (\\s+)"
+    },
+    "scoring_method": {
+      "enum": [
+        "model_analysis",
+        "heuristic"
+      ]
+    },
+    "collection_score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "保留原采集/启发式评分，不伪造新语义分"
+    },
+    "semantic_quality_score": {
+      "type": "null",
+      "description": "未经独立验证，保持 null"
+    },
+    "insight_method": {
+      "enum": [
+        "model_analysis",
+        "extractive_template"
+      ]
+    },
+    "verification_status": {
+      "const": "unverified"
+    },
+    "duplicate_group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "vector_primary": {
+      "type": "boolean",
+      "description": "仅 original_answer_body 为 true；模板化摘要不作主要向量文本"
+    },
+    "redistribution_status": {
+      "type": "string",
+      "enum": [
+        "review_required"
+      ]
+    }
+  },
+  "content_sha256_algorithm": "SHA-256 of UTF-8 text after removing ALL whitespace characters (\\s+)",
+  "id_policy": "all IDs are strings",
+  "notes": [
+    "原始回答正文、机器生成摘要、模型分析分别由 content_type 标识",
+    "未经独立验证的字段保持 unverified / null，不伪造新的语义质量分数",
+    "不得仅凭文本重合推断作者身份或作品归属"
+  ]
+}
