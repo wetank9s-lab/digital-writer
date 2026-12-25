@@ -33,3 +33,17 @@ py -3.12 dw.py gui
 - 全部署名与摘要均为**未核实候选**（`verification_status: unverified`）；不得仅凭文本重合推断作者身份或作品归属，不得用于带具体作者署名的发布稿。
 - 回答正文另存于 `kb/answers/v0.3/full_text/`，标 `redistribution_status: review_required`；对外再分发前须确认授权与脱敏。
 - 未提交 Cookie、身份凭证、缓存、向量模型权重或本地数据库临时文件。
+
+## V0.3 检索引擎接入（独立旁路，不覆盖 dw.py）
+
+```powershell
+py -3.12 dw_retrieval.py index
+py -3.12 dw_retrieval.py status
+py -3.12 dw_retrieval.py search "为什么越懂事越容易被忽略" --k 10
+py -3.12 tests/test_retrieval.py
+```
+
+- 详见 `README-v03.md`；本地数据库 `.dw-v03/index.sqlite` 已在 `.gitignore` 中，不入库。
+- 实机验收：`metadata/v03-integration-report.md`、`metadata/v03-query-benchmark.json`；关键词索引覆盖 35,533 文档 / 41,009 分块（1,000 条回答正文入库、980 条模板化摘要排除），20 选题与 MCP stdio 工具调用通过，V0.2 回归通过。
+- 可选向量与重排：在 `.venv` 安装 `requirements-v03.txt` 后运行 `dw_retrieval.py embed --batch 8` 与 `search --model --reranker`。BGE-M3 / Reranker 功能已实机跑通，但 CPU 全量向量索引仅完成 1,024/41,009 分块，状态 **HOLD**，不得宣称全量语义检索已验收。
+

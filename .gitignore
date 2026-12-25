@@ -12,3 +12,6 @@ Thumbs.db
 out/
 models/
 .cache/
+.dw-v03/
+.venv/
+**/__pycache__/

@@ -1,0 +1,237 @@
+{
+  "method": "keyword only; expected topic label hit is a proxy, not relevance judgment",
+  "data": "fixture reconstructed from uploaded old ZIP and 1000 answers; not GitHub records",
+  "status": {
+    "documents": 35533,
+    "chunks": 41116,
+    "pools": {
+      "answer": 4220,
+      "essay": 4198,
+      "excerpt": 32698
+    },
+    "vectors": {}
+  },
+  "median_seconds": 0.04,
+  "queries": [
+    {
+      "query": "为什么越懂事的人越容易被忽略",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "一段友情只有自己主动维系还值得继续吗",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "如何拒绝别人又不伤害关系",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "为什么从无话不谈到无话可说",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "长期感情中如何保持尊重",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "一个人在陌生城市生活的孤独",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "独处和孤独有什么区别",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "总是在意他人评价如何停止内耗",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "接受平凡的自己",
+      "result_count": 10,
+      "topic_hit_top3": false,
+      "topic_hit_top10": false,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "人生重要转折点后如何重新开始",
+      "result_count": 10,
+      "topic_hit_top3": false,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "年纪大了为什么看淡得失",
+      "result_count": 10,
+      "topic_hit_top3": false,
+      "topic_hit_top10": false,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "父母老去以后怎样相处",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "成年子女与父母的边界",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "人到中年为什么越来越疲惫",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "普通人的家庭与工作的压力",
+      "result_count": 10,
+      "topic_hit_top3": false,
+      "topic_hit_top10": false,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "职场中总是被同事要求帮忙",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "善意和人情世故的区别",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "多年以后才释怀的遗憾",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "如何面对离开的人与错过的关系",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    },
+    {
+      "query": "普通人生活中的微小幸福",
+      "result_count": 10,
+      "topic_hit_top3": true,
+      "topic_hit_top10": true,
+      "pool_counts": {
+        "answer": 6,
+        "essay": 1,
+        "excerpt": 3
+      }
+    }
+  ]
+}
