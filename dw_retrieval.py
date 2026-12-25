@@ -292,6 +292,11 @@ def _load_dotted(spec, expect):
 # process-level provider cache (keyed by model spec) — reused across queries in MCP/server processes
 _CACHE = {}
 _CACHE_LOCK = threading.Lock()
+# module-level vector-matrix cache: (db_path, model, pool, dim) -> (count, None, ids, mtime, matrix). Shared across Index
+# instances (MCP opens a new Index per request), invalidated when the DB file mtime changes.
+_VEC_CACHE = {}
+# module-level per-pool coverage cache: (db_path, model, mtime) -> coverage dict (shared across Index instances)
+_COV_CACHE = {}
 
 
 def get_cached_embedding(path, cfg):
@@ -364,9 +369,8 @@ class Index:
         """Per-pool vector coverage for model (valid only when vector hash matches current chunk hash).
         V0.3.1: single grouped SQL pass instead of 3 joins (was 127ms/query on 41k chunks); cached by DB mtime."""
         model = model or EMBED
-        ck = ("coverage", model, self.path_mtime())
-        cache = getattr(self, "_cov_cache", None)
-        if cache is None: self._cov_cache = cache = {}
+        ck = (str(self.path), model, self.path_mtime())
+        cache = _COV_CACHE
         if ck in cache: return cache[ck]
         pools = dict(self.c.execute("SELECT pool,count(*) FROM chunks GROUP BY pool"))
         have = dict(self.c.execute("""SELECT c.pool, count(*) FROM vectors v JOIN chunks c ON c.id=v.chunk
@@ -453,13 +457,13 @@ class Index:
 
     def semantic(self, q, pool, model, query_vector, limit):
         """Dense scan in one bulk numpy pass (V0.3.1: was per-row heap loop, ~10x slower for the 33k-chunk excerpt pool).
-        In-process b'float32' matrix cache avoids re-reading/stacking the same pool vectors on every query (invalidated when DB file or vector count changes)."""
+        Module-level b'float32' matrix cache (V0.3.1: shared across Index instances, so the MCP server that opens a fresh
+        Index per request still reuses the loaded vectors) — invalidated when the DB file mtime or vector count changes."""
         import numpy as np, heapq
         if query_vector is None: return []
         qv = np.asarray(query_vector, dtype="<f4")
-        cache = getattr(self, "_vec_cache", None)
-        if cache is None: self._vec_cache = cache = {}
-        key = (model, pool, len(qv))
+        cache = _VEC_CACHE
+        key = (str(self.path), model, pool, len(qv))
         entry = cache.get(key)
         mtime = self.path_mtime()
         if entry is None or entry[3] != mtime:
@@ -490,7 +494,7 @@ class Index:
 
     def _scores_for(self, chunk_ids, model, pool, query_vector):
         import numpy as np
-        entry = getattr(self, "_vec_cache", {}).get((model, pool, len(query_vector)))
+        entry = _VEC_CACHE.get((str(self.path), model, pool, len(query_vector)))
         if not entry: return []
         ids, mat = entry[2], entry[4]
         pos = {int(cid): i for i, cid in enumerate(ids)}
@@ -669,6 +673,13 @@ def main(argv=None):
         print(json.dumps(cfg, ensure_ascii=False, indent=2)); return
     if a.cmd == "serve":
         import http.server, urllib.parse
+        # Pre-import torch in the main thread (same reason as dw_mcp.py): importing torch for the first time inside a
+        # request-handler thread can deadlock on Windows. Must happen before ThreadingHTTPServer starts serving.
+        try:
+            import torch  # noqa: F401
+            from sentence_transformers import SentenceTransformer, CrossEncoder  # noqa: F401
+        except Exception:
+            pass
         host = a.host or cfg["server"]["host"]; port = a.port or int(cfg["server"]["port"])
         db = a.db or a.root / ".dw-v03" / "index.sqlite"
         class H(http.server.BaseHTTPRequestHandler):

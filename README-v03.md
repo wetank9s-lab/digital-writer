@@ -63,4 +63,5 @@ py -3.12 -m venv .venv
 - 环境变量覆盖：`DW_MODE`、`DW_EMBED_MODEL`、`DW_RERANK_MODEL`、`DW_USE_RERANKER`、`DW_RERANK_POOL`、`DW_ENCODE_BATCH`、`DW_CPU_THREADS`；重排线程数用 `DW_RERANK_THREADS`（默认 8）。
 - 降级（不伪装混合检索）：`degraded` + `degraded_reason`、`retrieved_mode=lexical_fallback`、`semantic_pools` / `partial_pools` / `lexical_only_pools`、`vector_coverage`；`ranking_weights.collection_score=0.0`。
 - 切换向量模型：`idx.swap_embedding_model(new_model, provider, pools)` 只新增新模型标签的向量，不删除其它模型的向量；`embed` 可按模型与 chunk hash 增量续跑。
+- 进程内复用：provider 缓存 `_CACHE` + 向量矩阵 `_VEC_CACHE` / 覆盖率 `_COV_CACHE` 均为模块级（跨 `Index` 实例共享，key 含 db 路径与 mtime）；`dw_mcp.py` 与 `serve` 在启动前于主线程预导入 `torch`/`sentence_transformers`（Windows 上 FastMCP 工作线程首次 import torch 会死锁，预导入后 BALANCED 首次 5.5s、温查约 0.3s）。
 - 测试：`python -m unittest tests.test_retrieval -v` → 4/4 OK（含重排方向回归断言）。

@@ -255,5 +255,74 @@
     "complete": true
    }
   }
+ },
+ "m3_balanced": {
+  "config": {
+   "mode": "BALANCED",
+   "embed_model": "BAAI/bge-m3",
+   "use_reranker": false,
+   "rerank_pool": 20,
+   "rerank_batch": 8,
+   "cpu_threads": 0
+  },
+  "first_call_ms": 8604.9,
+  "ms": [
+   203.2,
+   338.1,
+   344.1,
+   347.7,
+   353.6,
+   354.1,
+   355.9,
+   358.4,
+   360.5,
+   364.0,
+   368.4,
+   369.6,
+   370.6,
+   381.4,
+   399.7,
+   401.6,
+   410.3,
+   460.8,
+   505.4,
+   539.4
+  ],
+  "degraded_queries": 20,
+  "reranked_queries": 0,
+  "relevance_mean": 3.765,
+  "life_mean": 3.265,
+  "top1_rel": 4.45,
+  "top3_rel_mean": 4.133,
+  "top5_rel_mean": 3.95,
+  "pct_rel_ge4": 0.645,
+  "pct_rel_le2": 0.135,
+  "unique_sources_mean": 10,
+  "unique_authors_mean": 6.35,
+  "distinct_openings": 0.98,
+  "keyword_spread": 0.717,
+  "answer_share": 0.585,
+  "topic_entropy": 0.764,
+  "author_entropy": 2.659,
+  "vector_coverage": {
+   "answer": {
+    "chunks": 4220,
+    "vectors": 4220,
+    "coverage": 1.0,
+    "complete": true
+   },
+   "essay": {
+    "chunks": 4091,
+    "vectors": 4091,
+    "coverage": 1.0,
+    "complete": true
+   },
+   "excerpt": {
+    "chunks": 32698,
+    "vectors": 912,
+    "coverage": 0.0279,
+    "complete": false
+   }
+  }
  }
 }

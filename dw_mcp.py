@@ -49,4 +49,12 @@ def knowledge_status() -> dict:
 
 
 if __name__ == "__main__":
+    # On Windows, importing torch for the first time inside a FastMCP tool worker thread deadlocks
+    # (the stdio request never gets a reply). Pre-import torch (and sentence_transformers) in the
+    # main thread before starting the stdio event loop so the first BALANCED/DEEP call stays fast.
+    try:
+        import torch  # noqa: F401
+        from sentence_transformers import SentenceTransformer, CrossEncoder  # noqa: F401
+    except Exception:
+        pass
     mcp.run(transport="stdio")
