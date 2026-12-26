@@ -1,0 +1,6 @@
+{
+ "生活场景":{"results":[{"source_id":"DEMO-01","pool":"answer","text":"聚餐时有人一直帮同桌的人挑菜，直到结账也没点自己想吃的那道菜。"}]},
+ "关系中的分歧":{"results":[{"source_id":"DEMO-02","pool":"essay","text":"一个人把选择留给别人，可能是担心提要求后还得被问为什么。"}]},
+ "另一种解释":{"results":[{"source_id":"DEMO-03","pool":"answer","text":"有人今天只是懒得做决定，交给信任的朋友去挑，本身就很轻松。"}]},
+ "可做的小事":{"results":[{"source_id":"DEMO-04","pool":"answer","text":"有些愿望很小，譬如出门前说清楚今天不想走太远。"}]}
+}
